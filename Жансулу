@@ -1,0 +1,230 @@
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+#include <iomanip>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+class Student
+{
+public:
+
+    string name;
+    int age;
+    string group;
+    int grades[5];
+    double gpa;
+
+    void addStudent()
+    {
+        cin.ignore();
+
+        cout << "\n===== ADD STUDENT =====\n";
+
+        cout << "Enter name: ";
+        getline(cin, name);
+
+        cout << "Enter age: ";
+        cin >> age;
+
+        cin.ignore();
+
+        cout << "Enter group: ";
+        getline(cin, group);
+
+        int sum = 0;
+
+        cout << "\nEnter 5 grades:\n";
+
+        for(int i = 0; i < 5; i++)
+        {
+            cout << "Grade " << i + 1 << ": ";
+            cin >> grades[i];
+
+            sum += grades[i];
+        }
+
+        gpa = (double)sum / 5;
+    }
+
+    void showStudent(int id)
+    {
+        cout << "\n============================\n";
+
+        cout << "Student ID : " << id << endl;
+        cout << "Name       : " << name << endl;
+        cout << "Age        : " << age << endl;
+        cout << "Group      : " << group << endl;
+
+        cout << "Grades     : ";
+
+        for(int i = 0; i < 5; i++)
+        {
+            cout << grades[i] << " ";
+        }
+
+        cout << endl;
+
+        cout << fixed << setprecision(2);
+
+        cout << "GPA        : " << gpa << endl;
+
+        if(gpa >= 90)
+        {
+            cout << "AI Analysis: Excellent Student\n";
+            cout << "AI Career  : Software Engineer\n";
+        }
+        else if(gpa >= 75)
+        {
+            cout << "AI Analysis: Good Student\n";
+            cout << "AI Career  : Web Developer\n";
+        }
+        else if(gpa >= 50)
+        {
+            cout << "AI Analysis: Average Student\n";
+            cout << "AI Career  : IT Specialist\n";
+        }
+        else
+        {
+            cout << "AI Analysis: Weak Student\n";
+            cout << "AI Career  : Need Improvement\n";
+        }
+
+        cout << "============================\n";
+    }
+
+    void saveToFile()
+    {
+        ofstream file("students.txt", ios::app);
+
+        file << "====================\n";
+        file << "Name: " << name << endl;
+        file << "Age: " << age << endl;
+        file << "Group: " << group << endl;
+
+        file << "Grades: ";
+
+        for(int i = 0; i < 5; i++)
+        {
+            file << grades[i] << " ";
+        }
+
+        file << endl;
+
+        file << "GPA: " << gpa << endl;
+
+        file << "====================\n\n";
+
+        file.close();
+    }
+};
+
+int main()
+{
+    srand(time(0));
+
+    vector<Student> students;
+
+    int choice;
+
+    while(true)
+    {
+        cout << "\n";
+        cout << "=================================\n";
+        cout << "    AI STUDENT RECORD SYSTEM\n";
+        cout << "=================================\n";
+
+        cout << "1. Add Student\n";
+        cout << "2. Show Students\n";
+        cout << "3. Best Student\n";
+        cout << "4. AI Recommendation\n";
+        cout << "5. Exit\n";
+
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        if(choice == 1)
+        {
+            Student s;
+
+            s.addStudent();
+
+            s.saveToFile();
+
+            students.push_back(s);
+
+            cout << "\nStudent Added Successfully!\n";
+        }
+
+        else if(choice == 2)
+        {
+            if(students.size() == 0)
+            {
+                cout << "\nNo Students Found!\n";
+            }
+            else
+            {
+                for(int i = 0; i < students.size(); i++)
+                {
+                    students[i].showStudent(i + 1);
+                }
+            }
+        }
+
+        else if(choice == 3)
+        {
+            if(students.size() == 0)
+            {
+                cout << "\nNo Students Available!\n";
+            }
+            else
+            {
+                int best = 0;
+
+                for(int i = 1; i < students.size(); i++)
+                {
+                    if(students[i].gpa > students[best].gpa)
+                    {
+                        best = i;
+                    }
+                }
+
+                cout << "\n===== TOP STUDENT =====\n";
+
+                students[best].showStudent(best + 1);
+            }
+        }
+
+        else if(choice == 4)
+        {
+            string tips[5] =
+            {
+                "AI Tip: Study every day",
+                "AI Tip: Practice coding",
+                "AI Tip: Learn English",
+                "AI Tip: Join Hackathons",
+                "AI Tip: Build Projects"
+            };
+
+            int randomTip = rand() % 5;
+
+            cout << "\n" << tips[randomTip] << endl;
+        }
+
+        else if(choice == 5)
+        {
+            cout << "\nProgram Finished!\n";
+            break;
+        }
+
+        else
+        {
+            cout << "\nInvalid Choice!\n";
+        }
+    }
+
+    return 0;
+}
